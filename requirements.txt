@@ -1,0 +1,13 @@
+# Deliverable 1 - pinned dependencies
+# Tested on Google Colab (Python 3.10/3.11, CUDA GPU)
+ultralytics==8.3.39
+roboflow==1.1.49
+supervision==0.25.1
+motmetrics==1.4.0
+opencv-python-headless==4.10.0.84
+numpy==1.26.4
+pandas==2.2.3
+matplotlib==3.9.2
+pyyaml==6.0.2
+tqdm==4.67.1
+shapely==2.0.6

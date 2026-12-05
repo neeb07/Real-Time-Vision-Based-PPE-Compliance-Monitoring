@@ -1,0 +1,11 @@
+{
+  "description": "Example polygon danger zone in image pixel coordinates (x, y). Replace with the zone for your own clip; points go clockwise.",
+  "image_width": 1920,
+  "image_height": 1080,
+  "polygon": [
+    [600, 300],
+    [1500, 300],
+    [1800, 1050],
+    [300, 1050]
+  ]
+}

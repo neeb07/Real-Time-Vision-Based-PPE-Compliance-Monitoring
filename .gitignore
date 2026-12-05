@@ -1,0 +1,17 @@
+# data & heavy artifacts (keep the repo light; see README for how to fetch)
+data/
+runs/
+outputs/
+*.mp4
+*.avi
+
+# but DO submit the final chosen weights + labelled local subset:
+!weights/
+!weights/**
+
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+env/
