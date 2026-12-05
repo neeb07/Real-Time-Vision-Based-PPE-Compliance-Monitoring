@@ -1,13 +1,19 @@
-# Deliverable 1 - pinned dependencies
-# Tested on Google Colab (Python 3.10/3.11, CUDA GPU)
-ultralytics==8.3.39
-roboflow==1.1.49
-supervision==0.25.1
-motmetrics==1.4.0
-opencv-python-headless==4.10.0.84
-numpy==1.26.4
-pandas==2.2.3
-matplotlib==3.9.2
-pyyaml==6.0.2
-tqdm==4.67.1
-shapely==2.0.6
+# Deliverable 1 - dependencies
+# Loose, mutually-compatible constraints that resolve cleanly on Google Colab
+# (Python 3.11 + CUDA). numpy / opencv / torch are intentionally NOT pinned so
+# they match whatever Colab (and ultralytics) already provide -- pinning them is
+# what caused the ResolutionImpossible conflict.
+#
+# For an EXACT reproducible lock (the "pinned dependencies" the brief asks for),
+# run this AFTER a successful install and commit the result:
+#     pip freeze > requirements-lock.txt
+ultralytics>=8.3.0,<8.4
+roboflow>=1.1.0
+supervision>=0.21.0
+motmetrics>=1.4.0
+shapely>=2.0.0
+# these are preinstalled on Colab; listed so it also works off-Colab
+pandas>=2.0
+matplotlib>=3.7
+pyyaml>=6.0
+tqdm>=4.65

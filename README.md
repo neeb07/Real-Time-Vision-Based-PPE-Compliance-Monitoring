@@ -32,14 +32,19 @@ weights/                     # final chosen weights (submitted)
 requirements.txt             # pinned dependencies
 ```
 
-## How to run (Google Colab — recommended)
-1. Push this repo to GitHub.
-2. Open <https://colab.research.google.com> → **GitHub** tab → pick
-   `notebooks/deliverable1_colab.ipynb`.
-3. `Runtime → Change runtime type → GPU`.
-4. In the notebook, set `GITHUB_REPO` and paste your free **Roboflow API key**
-   (roboflow.com → Settings → API).
-5. Run the cells top to bottom.
+## How to run (GPU recommended)
+You can run `notebooks/deliverable1_colab.ipynb` either in the **Colab browser**
+(GitHub tab → pick the notebook → `Runtime → GPU`) or from **VSCode connected to
+a Colab/CUDA kernel**. Cell 0 auto-detects the repo (clones only if the kernel
+can't already see it), so the only thing you set is your free **Roboflow API
+key** (roboflow.com → Settings → API) in cell 1. Then run top to bottom.
+
+### Reproducible lock (the brief's "pinned dependencies")
+`requirements.txt` uses loose, Colab-compatible constraints so it always
+installs. For an exact lock, run once after a successful install and commit it:
+```
+pip freeze > requirements-lock.txt
+```
 
 ### Dataset
 We fine-tune on the Roboflow **Construction Site Safety** PPE dataset, whose raw
