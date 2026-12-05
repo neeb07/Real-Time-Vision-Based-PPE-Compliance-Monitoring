@@ -23,6 +23,8 @@ src/
   violation.py       # Task 5: polygon zone + time threshold + smoothing + dedup
   pipeline.py        # Tasks 3-5 end-to-end: video -> demo.mp4 + compliance log
   error_analysis.py  # Task 6: bucket failures by cause + crops
+  fetch_footage.py   # fetch CC-licensed construction clips from the internet
+  local_labeling.py  # Task 1 local subset: extract frames + pre-label for review
 notebooks/
   deliverable1_colab.ipynb   # run everything on a Colab GPU
 zones/example_zone.json      # example danger-zone polygon
@@ -46,6 +48,21 @@ Unlike the bare "Hard Hat Workers" set, it contains both helmet **and** vest
 (plus their `NO-` variants), which Deliverable 1 requires. Any team-labelled
 local frames (already in 5-class YOLO format) can be merged with
 `dataset.merge_local(...)`.
+
+### Local subset (Task 1 local frames)
+The deliverable asks for >=100 frames the team labels itself. Two routes, both
+in notebook section **1b**:
+- `fetch_footage.from_wikimedia()` downloads CC BY-SA construction clips from
+  Wikimedia Commons (no key, keep the printed attribution), or
+- upload your own short phone clip for genuinely *local* footage.
+
+Then `local_labeling.extract_frames()` + `autolabel()` pre-label the frames with
+the trained model so you only *correct* boxes (LabelImg/Roboflow) instead of
+drawing them all, before `dataset.merge_local()` folds them in.
+
+> Downloads must run in **Colab** — the dev sandbox blocks video CDNs. Internet
+> stock footage is not genuinely "local site" footage; note this in the write-up
+> if your rubric checks provenance.
 
 ## Design decisions (fill in with your measured numbers)
 - **Detector choice:** compare `detector_comparison.md` and keep the model that
