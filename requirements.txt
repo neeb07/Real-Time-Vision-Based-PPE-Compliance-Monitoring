@@ -8,6 +8,7 @@
 # run this AFTER a successful install and commit the result:
 #     pip freeze > requirements-lock.txt
 ultralytics>=8.3.0,<8.4
+lap>=0.5.12          # ByteTrack data association (else ultralytics auto-installs mid-run)
 roboflow>=1.1.0
 supervision>=0.21.0
 motmetrics>=1.4.0
